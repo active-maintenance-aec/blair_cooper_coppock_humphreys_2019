@@ -7,6 +7,13 @@ format:
     toc: true
   pdf:
     output-file: blair_cooper_coppock_humphreys_2019_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     number-sections: true
     keep-tex: false
@@ -26,9 +33,16 @@ here::i_am("README.qmd")
 # build takes plain pipe tables and the PNG copies.
 latex_out <- knitr::is_latex_output()
 
-show_table <- function(x, caption) {
+# Under Quarto every LaTeX table is a longtable, which cannot be scaled down, so wide
+# tables get a smaller font and fixed widths on the long text columns instead.
+show_table <- function(x, caption, widths = NULL, font_size = NULL) {
   k <- kable(x, booktabs = TRUE, caption = caption)
-  if (latex_out) k <- kable_styling(k, latex_options = c("hold_position", "striped"))
+  if (latex_out) {
+    k <- kable_styling(k, latex_options = c("hold_position", "striped"), font_size = font_size)
+    for (i in seq_along(widths)) {
+      k <- column_spec(k, as.integer(names(widths)[i]), width = widths[[i]])
+    }
+  }
   k
 }
 
@@ -207,6 +221,7 @@ show_table(
       Rewrite = value_rewrite,
       Fault = defect_locus
     ),
+  widths = c("1" = "2cm", "2" = "4cm", "3" = "1.5cm", "4" = "1.5cm", "5" = "1.5cm", "6" = "2cm"), font_size = 8,
   caption = "Every published value the deposit's own saved results do not reproduce"
 )
 ```
@@ -225,6 +240,7 @@ show_table(
       `Stopped at` = str_trunc(coalesce(stopped_at, ""), 70)
     ) |>
     arrange(Script, Pass),
+  widths = c("1" = "4.5cm", "2" = "1.8cm", "3" = "1.6cm", "4" = "5.5cm"), font_size = 8,
   caption = "Every deposited script, run both ways"
 )
 ```
@@ -331,6 +347,7 @@ show_table(
       Rewrite = coalesce(value_rewrite, "-"),
       Fault = defect_locus
     ),
+  widths = c("1" = "2cm", "2" = "4cm", "3" = "1.5cm", "4" = "1.5cm", "5" = "1.5cm", "6" = "2cm"), font_size = 8,
   caption = "Every disagreement of more than one unit in the last printed place"
 )
 ```
@@ -368,6 +385,7 @@ scripts <- tibble(file = list.files(here("maintained"), pattern = "\\.R$")) |>
 
 show_table(
   scripts |> transmute(Script = file, Role = role, Lines = lines),
+  widths = c("1" = "5cm", "2" = "7cm"),
   caption = "Scripts in maintained/"
 )
 ```
