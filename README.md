@@ -18,7 +18,10 @@
 - [Maintained Rewrite Verification](#maintained-rewrite-verification)
 - [R Environment](#r-environment)
 
-**Archived at Zenodo:** [doi:10.5281/zenodo.24168278](https://doi.org/10.5281/zenodo.24168278). This DOI always resolves to the latest release of the maintained version.
+**Archived at Zenodo:**
+[doi:10.5281/zenodo.24168278](https://doi.org/10.5281/zenodo.24168278).
+This DOI always resolves to the latest release of the maintained
+version.
 
 *Drafted by Claude Opus 5 under the supervision of Alex Coppock.*
 
@@ -373,7 +376,7 @@ declaration needs no change and the current package reaches the
 parameter on its own.
 
 Those two corrections are to the deposited code. The article and its
-appendix carry 53 printed errors that the errata note corrects and 5
+appendix carry 57 printed errors that the errata note corrects and 5
 printed claims it flags without correcting, set out in
 `blair_cooper_coppock_humphreys_2019_errata.pdf` at the root of this
 repository. Most are slips of wording and spelling, and the rest are
@@ -830,8 +833,8 @@ every run, so none is quoted.
 | future        | 1.70.0     |
 | readxl        | 1.5.0      |
 | broom         | 1.0.13     |
-| knitr         | 1.51       |
-| kableExtra    | 1.4.0      |
+| knitr         | 1.52       |
+| kableExtra    | 1.4.1      |
 | here          | 1.0.2      |
 
 Key package versions
