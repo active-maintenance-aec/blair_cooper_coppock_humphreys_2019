@@ -168,8 +168,8 @@ stopifnot(identical(fixed_flat_100, new_flat_100),
 # earlier block renumbers the entries after it. Renumbered 2026-11-07; the old-to-new map is
 # in that day's commit message.
 #
-# claim_ids names the ground-truth rows an entry corrects, semicolon-separated. Entries 52 and
-# 2 are empty: they come from the reference audit, and a reference list is not an extraction
+# claim_ids names the ground-truth rows an entry corrects, semicolon-separated. Entries 52, 53,
+# and 63 are empty: they come from the reference audit, and a reference list is not an extraction
 # claim.
 #
 # The corrected ranges keep the reference list's own style, which drops the leading
@@ -781,8 +781,18 @@ entries <- tribble(
   r"--(Gelman, Andrew, and John Carlin. 2014. “Beyond [[Power Calculations Assessing]] Type S (Sign) and Type M (Magnitude) Errors.”)--",
   r"--(Gelman, Andrew, and John Carlin. 2014. “Beyond [[Power Calculations: Assessing]] Type S (Sign) and Type M (Magnitude) Errors.”)--",
   r"--(Entry 55 corrects the same title in the article's reference list.)--",
-  ""
-,
+  "",
+  NA_character_,
+
+  63, "bibliographic", "reference_audit", "brief",
+  "The Sekhon and Titiunik reference gives a page range one page early",
+  "p. 858",
+  "Observational Studies 2: [[173--81]].",
+  "Observational Studies 2: [[174--82]].",
+  paste("The paper's own first page gives Observational Studies 2 (2016), pages 174 to 182.",
+        "Crossref, doi 10.1353/obs.2017.0005, gives the same pages but dates the article",
+        "2017, volume 3, issue 2. The printed year and volume are right."),
+  "",
   NA_character_) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values),
                 as.character))
@@ -894,11 +904,11 @@ n_corrections <- sum(entries$form != "note")
 n_notes <- sum(entries$form == "note")
 ```
 
-This note lists `r n_corrections` corrections, and `r spell(n_notes)` items it flags without correcting, in "Declaring and Diagnosing Research Designs," published in *American Political Science Review* 113(3):838--859, doi [10.1017/S0003055419000194](https://doi.org/10.1017/S0003055419000194), and in its online appendix. Most are slips of wording, spelling, and typography, or details of the reference list. The rest correct a printed table, a figure caption, code printed in the article or appendix, a cross-reference, or a quantity stated in the text. Three entries correct a printed table (4, 11, and 56), and four flag claims in the article's main text (5, 13, 14, and 57).
+This note lists `r n_corrections` corrections, and `r spell(n_notes)` items it flags without correcting, in "Declaring and Diagnosing Research Designs," published in *American Political Science Review* 113(3):838--859, doi [10.1017/S0003055419000194](https://doi.org/10.1017/S0003055419000194), and in its online appendix. Most are slips of wording, spelling, and typography, or details of the reference list. The rest correct a printed table, a figure caption, code printed in the article or appendix, a cross-reference, or a quantity stated in the text. Three entries correct a printed table (1, 5, and 8), and four flag claims in the article's main text (6, 9, 11, and 15).
 
 **The article's conclusions about discovery stand, and two other claims in its main text are not supported by the appendix's own tables.** Entry 1 corrects both rows of the discovery table of appendix Section 3.3, which the deposited code screened on a t statistic where its text means the p-value. Under the corrected rows the statements on page 851 hold: principled discovery has lower bias and not necessarily lower error. Entry 11 flags the claim on page 848 that regression performs as well as or better than the Boolean algorithms in QCA, for which the appendix's table prints no support, and entry 15 flags the claim on page 855 that the interaction strategy is strictly dominated, which the appendix's table contradicts at a correlation of 0.8. Neither claim is repaired here, because a repair would rewrite the argument it supports. Entry 6 flags the rounding of two exaggeration ratios in the text, and entry 9 flags two percentages on page 846 that the design does not give.
 
-Entries 52 and 53 are details of the reference list found by an audit that sends every printed reference entry whole to Crossref and checks the authoritative record back into it. The others were found by reading the article and its appendix word by word and by comparing the published text with its proofs, which alone produced entries 16, 26, 27, and 28. Each quotation was checked against an image of the published page, and each reference against the Crossref record named in its note. The corrected values in entries 1, 3, 4, 5, and 8 are read from the maintained replication's output, or computed from the design, at the time this document is rendered. The code supporting the maintained analysis is at [github.com/active-maintenance-aec/blair_cooper_coppock_humphreys_2019](https://github.com/active-maintenance-aec/blair_cooper_coppock_humphreys_2019).
+Entries 52, 53, and 63 are details of the reference list found by an audit that sends every printed reference entry whole to Crossref and checks the authoritative record back into it. The others were found by reading the article and its appendix word by word and by comparing the published text with its proofs, which alone produced entries 16, 26, 27, and 28. Each quotation was checked against an image of the published page, and each reference against the Crossref record named in its note, except that entry 63 rests on the first page of the paper it cites. The corrected values in entries 1, 3, 4, 5, and 8 are read from the maintained replication's output, or computed from the design, at the time this document is rendered. The code supporting the maintained analysis is at [github.com/active-maintenance-aec/blair_cooper_coppock_humphreys_2019](https://github.com/active-maintenance-aec/blair_cooper_coppock_humphreys_2019).
 
 ```{r render-entries, results="asis"}
 walk(entries$entry[entries$class != "bibliographic"], emit_entry)
